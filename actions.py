@@ -1,7 +1,8 @@
+
 """Custom Rasa action for Flick Fusion.
 
-The RapidAPI key is read from the server environment. Never commit a real key
-or expose it in browser-side JavaScript or a public GitHub repository.
+Reads the RapidAPI key securely from the server environment.
+Never expose API keys in frontend JavaScript or public repositories.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from rasa_sdk.executor import CollectingDispatcher
 
 
 class ActionGetAiResponse(Action):
+
     def name(self) -> Text:
         return "action_get_ai_response"
 
@@ -26,35 +28,52 @@ class ActionGetAiResponse(Action):
         tracker: Tracker,
         domain: Dict[Text, Any],
     ) -> List[Dict[Text, Any]]:
-        user_question = (tracker.latest_message or {}).get("text", "").strip()
-        if not user_question:
-            dispatcher.utter_message(text="Tell me a genre or mood and I'll suggest movies.")
-            return []
 
-        api_key = os.environ.get("RAPIDAPI_KEY")
-        if not api_key:
+        # Get the user's latest message.
+        latest_message = tracker.latest_message or {}
+        user_question = str(latest_message.get("text") or "").strip()
+
+        if not user_question:
             dispatcher.utter_message(
-                text="The movie assistant backend is not fully configured yet. "
-                "Please use the website's demo recommendations for now."
+                text="Tell me a genre or mood and I'll suggest movies."
             )
             return []
 
-        payload = json.dumps(
-            {
-                "messages": [{"role": "user", "content": user_question}],
-                "system_prompt": (
-                    "You are Flick Fusion, a concise movie recommendation assistant. "
-                    "Recommend movie titles based on the user's genre or mood."
-                ),
-                "temperature": 0.7,
-                "top_k": 5,
-                "top_p": 0.9,
-                "max_tokens": 256,
-            }
-        ).encode("utf-8")
+        # Read API key from environment variables.
+        api_key = os.environ.get("RAPIDAPI_KEY")
+
+        if not api_key:
+            dispatcher.utter_message(
+                text=(
+                    "The movie assistant backend is not configured yet. "
+                    "Please use the demo recommendations for now."
+                )
+            )
+            return []
+
+        # Prepare API request.
+        payload = {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": user_question,
+                }
+            ],
+            "system_prompt": (
+                "You are Flick Fusion, a friendly movie recommendation assistant. "
+                "Recommend relevant movie titles based on the user's genre "
+                "or mood. Give a short explanation for each recommendation. "
+                "Keep responses concise and helpful."
+            ),
+            "temperature": 0.7,
+            "top_k": 5,
+            "top_p": 0.9,
+            "max_tokens": 256,
+        }
+
         request = Request(
             "https://chatgpt-42.p.rapidapi.com/matag2",
-            data=payload,
+            data=json.dumps(payload).encode("utf-8"),
             headers={
                 "X-RapidAPI-Key": api_key,
                 "X-RapidAPI-Host": "chatgpt-42.p.rapidapi.com",
@@ -63,16 +82,49 @@ class ActionGetAiResponse(Action):
             method="POST",
         )
 
+        # Send request and process the response.
         try:
+
             with urlopen(request, timeout=20) as response:
-                response_data = json.loads(response.read().decode("utf-8"))
-            answer = response_data.get("result") or (
-                "I couldn't find a recommendation just now. Please try another genre."
-            )
+                response_data = json.loads(
+                    response.read().decode("utf-8")
+                )
+
+            if not isinstance(response_data, dict):
+                raise ValueError("Unexpected API response format.")
+
+            answer = response_data.get("result")
+
+            if not answer:
+                answer = (
+                    "I couldn't find a recommendation just now. "
+                    "Please try another genre."
+                )
+
             dispatcher.utter_message(text=str(answer))
-        except (HTTPError, URLError, TimeoutError, ValueError, OSError):
+
+        except HTTPError as error:
+
             dispatcher.utter_message(
-                text="I couldn't reach the recommendation service. Please try again later."
+                text=(
+                    "The movie recommendation service returned an error. "
+                    "Please try again later."
+                )
+            )
+
+        except (URLError, TimeoutError, ValueError, OSError):
+
+            dispatcher.utter_message(
+                text=(
+                    "I couldn't connect to the movie recommendation service. "
+                    "Please try again later."
+                )
+            )
+
+        except Exception:
+
+            dispatcher.utter_message(
+                text="Something went wrong. Please try again."
             )
 
         return []
