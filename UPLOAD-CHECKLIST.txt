@@ -1,0 +1,12 @@
+FLICK FUSION — GITHUB UPLOAD CHECKLIST
+
+1. Extract this ZIP on your Mac.
+2. Open the extracted Flick-Fusion-Fresh folder.
+3. Select EVERYTHING INSIDE the folder (including hidden .nojekyll if Finder shows it).
+4. Upload those contents to the root of https://github.com/vamsipeyyeti/Flick-Fusion/ on the main branch.
+5. Keep index.html, style.css, script.js, services.html, and chat.js together at the repository root.
+6. Commit the upload.
+7. In GitHub Settings > Pages, use Deploy from a branch, branch main, folder /(root).
+8. Wait for deployment. Open https://vamsipeyyeti.github.io/Flick-Fusion/ and refresh.
+
+The backend/ folder is source only; GitHub Pages cannot run Python/Rasa. The chat page uses its built-in demo recommendations until a separately hosted Rasa REST endpoint is configured in chat.js.

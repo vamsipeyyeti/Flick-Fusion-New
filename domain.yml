@@ -1,0 +1,55 @@
+version: "3.1"
+intents:
+- greet
+- choose_genre
+- set_mood
+- change_plot
+- continue_story
+- nlu_fallback  # Ensure this is added for fallback handling
+responses:
+utter_greet:
+- text: "Hello! How can I assist you today?"
+utter_choose_genre:
+- text: "What genre would you like to explore?"
+buttons:
+- title: "Sci-Fi"
+payload: '/choose_genre{"genre": "sci-fi"}'
+- title: "Romantic Comedy"
+payload: '/choose_genre{"genre": "romantic comedy"}'
+- title: "Thriller"
+payload: '/choose_genre{"genre": "thriller"}'
+- title: "Horror"
+payload: '/choose_genre{"genre": "horror"}'
+- title: "Action - Adventure"
+payload: '/choose_genre{"genre": "action - adventure"}'
+- title: "Action - Superhero"
+payload: '/choose_genre{"genre": "action - superhero"}'
+- title: "Action - Crime"
+payload: '/choose_genre{"genre": "action - crime"}'
+- title: "Action - Martial Arts"
+payload: '/choose_genre{"genre": "action - martial arts"}'
+utter_choose_mood:
+- text: "What mood are you in for this story?"
+buttons:
+- title: "Dark"
+payload: '/set_mood{"mood": "dark"}'
+- title: "Chilling"
+payload: '/set_mood{"mood": "chilling"}'
+- title: "Lighthearted"
+payload: '/set_mood{"mood": "lighthearted"}'
+- title: "Mysterious"
+payload: '/set_mood{"mood": "mysterious"}'
+utter_change_story_direction:
+- text: "Do you want to change the direction of the plot?"
+buttons:
+- title: "Yes"
+payload: "/change_plot"
+- title: "No"
+payload: "/continue_story"
+utter_default_fallback:
+- text: "I'm sorry, I didn't understand that. Can you please rephrase?"
+actions:
+- action_get_ai_response
+session_config:
+session_expiration_time: 60
+carry_over_slots_to_new_session: true

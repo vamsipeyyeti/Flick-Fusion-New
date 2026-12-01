@@ -1,0 +1,25 @@
+version: "3.1"
+nlu:
+- intent: choose_genre
+examples: |
+- I want to watch a sci-fi movie
+- Let's go with a romantic comedy
+- I'm in the mood for a thriller
+- Show me a horror movie
+- intent: set_mood
+examples: |
+- I want something dark
+- Let's keep it lighthearted
+- Something chilling would be nice
+- I feel like a mysterious vibe
+- intent: change_plot
+examples: |
+- Let's change the plot direction
+- Can we take a different route in the story?
+- Change the storyline
+- Alter the movie direction
+- intent: continue_story
+examples: |
+- No, continue the current plot
+- Keep the story going
+- Let's stick with the current direction
