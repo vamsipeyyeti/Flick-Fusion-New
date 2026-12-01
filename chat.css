@@ -1,4 +1,4 @@
-body.chat-page{min-height:100vh;background:#c9ad78 url('./static/img/projector-background-reference.png') left center/cover fixed no-repeat}
+body.chat-page{min-height:100vh;background:#c9ad78 url('./projector-background-reference.png') left center/cover fixed no-repeat}
 .chat-site-header{height:78px;padding:0 clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.9)}
 .chat-brand{font-size:22px;font-weight:700;color:#654bd6}.chat-brand span{color:#229eae}.chat-subtitle{font-size:13px;color:#666}
 .chat-main{min-height:calc(100vh - 78px);display:grid;place-items:center;padding:35px 18px}
