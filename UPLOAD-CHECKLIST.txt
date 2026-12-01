@@ -1,12 +1,35 @@
+
 FLICK FUSION — GITHUB UPLOAD CHECKLIST
 
-1. Extract this ZIP on your Mac.
-2. Open the extracted Flick-Fusion-Fresh folder.
-3. Select EVERYTHING INSIDE the folder (including hidden .nojekyll if Finder shows it).
-4. Upload those contents to the root of https://github.com/vamsipeyyeti/Flick-Fusion/ on the main branch.
-5. Keep index.html, style.css, script.js, services.html, and chat.js together at the repository root.
-6. Commit the upload.
-7. In GitHub Settings > Pages, use Deploy from a branch, branch main, folder /(root).
-8. Wait for deployment. Open https://vamsipeyyeti.github.io/Flick-Fusion/ and refresh.
+REPOSITORY:
+https://github.com/vamsipeyyeti/Flick-Fusion-New/
 
-The backend/ folder is source only; GitHub Pages cannot run Python/Rasa. The chat page uses its built-in demo recommendations until a separately hosted Rasa REST endpoint is configured in chat.js.
+WEBSITE:
+https://vamsipeyyeti.github.io/Flick-Fusion-New/
+
+1. Extract the Flick Fusion project ZIP on your Mac.
+2. Open the extracted project folder.
+3. Select all files and folders inside it.
+4. Upload the contents to the ROOT of the Flick-Fusion-New repository.
+5. Keep index.html, style.css, script.js, services.html, chat.css and chat.js together at the repository root.
+6. Make sure all required image assets are uploaded.
+7. Commit the changes to the main branch.
+8. Open GitHub repository Settings.
+9. Select Pages.
+10. Under Build and deployment, select Deploy from a branch.
+11. Select branch: main.
+12. Select folder: / (root).
+13. Click Save.
+14. Wait for GitHub Pages deployment to complete.
+15. Open the website and refresh.
+
+IMPORTANT:
+
+GitHub Pages hosts HTML, CSS and JavaScript.
+It cannot directly run Python, Rasa or custom action servers.
+
+The chatbot currently uses built-in demo recommendations.
+
+Live AI recommendations require a separately hosted Rasa server and custom action server.
+
+Never upload real API keys or passwords to GitHub.
