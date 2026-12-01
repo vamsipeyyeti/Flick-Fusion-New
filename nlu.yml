@@ -1,11 +1,21 @@
+
 version: "3.1"
+
 nlu:
+
   - intent: greet
     examples: |
       - hi
       - hello
+      - hey
       - hey there
       - good morning
+      - good evening
+      - how are you
+      - hello flick fusion
+      - hi movie buddy
+      - what's up
+
   - intent: choose_genre
     examples: |
       - I want to watch a sci-fi movie
@@ -13,9 +23,39 @@ nlu:
       - I'm in the mood for a thriller
       - Show me a horror movie
       - Recommend an action movie
+      - Suggest some science fiction movies
+      - I love space movies
+      - Recommend a love story
+      - I want a comedy film
+      - Show me mystery movies
+      - I need an action thriller
+      - Suggest adventure movies
+      - Give me some scary movies
+      - I want something suspenseful
+      - Recommend a good movie
+      - Suggest a movie for tonight
+      - Show me some popular films
+      - I want to watch a drama
+      - Recommend a fantasy movie
+      - Give me a good crime thriller
+
   - intent: set_mood
     examples: |
       - I want something dark
       - Let's keep it lighthearted
       - Something chilling would be nice
       - I feel like a mysterious vibe
+      - I want something exciting
+      - Recommend something emotional
+      - I need a feel-good movie
+      - Something funny please
+      - I want a mind-blowing movie
+      - Give me something intense
+      - I want a relaxing movie
+      - Something adventurous
+      - I want a suspenseful experience
+      - Suggest a movie with a happy ending
+      - I want something inspiring
+      - Give me a dark and mysterious movie
+      - Something thrilling and exciting
+      - I want a movie that makes me laugh
