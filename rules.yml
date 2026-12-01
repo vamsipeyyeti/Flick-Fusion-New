@@ -1,10 +1,24 @@
+
 version: "3.1"
+
 rules:
+
   - rule: Greet the user
     steps:
       - intent: greet
       - action: utter_greet
-  - rule: Fallback response
+
+  - rule: Respond to genre selection
+    steps:
+      - intent: choose_genre
+      - action: utter_choose_genre
+
+  - rule: Respond to user mood
+    steps:
+      - intent: set_mood
+      - action: action_get_ai_response
+
+  - rule: Handle unknown messages
     steps:
       - intent: nlu_fallback
       - action: utter_default
