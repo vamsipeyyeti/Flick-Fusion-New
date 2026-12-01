@@ -1,0 +1,10 @@
+UPLOAD INSTRUCTIONS
+1. Open https://github.com/vamsipeyyeti/Flick-Fusion-New
+2. Upload the CONTENTS of this folder to the repository root (not the parent folder).
+3. Keep the backend folder and static folder structure exactly as shown.
+4. Commit the upload.
+5. Wait for GitHub Pages deployment to finish, then refresh:
+   https://vamsipeyyeti.github.io/Flick-Fusion-New/
+
+IMPORTANT:
+GitHub Pages hosts the frontend only. The chatbot uses sample recommendations until a Rasa server is separately deployed and its REST URL is configured in chat.js.

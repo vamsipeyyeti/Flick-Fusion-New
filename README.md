@@ -1,28 +1,22 @@
-# Flick Fusion — fresh project files
+# Flick Fusion — original-style reconstruction
 
-This project is reconstructed from your original project report, `FLICKFUSION FINALDOC.docx` (60-page report: project overview, objectives, technology stack, requirements, system design, implementation, and source-code sections). See `SOURCE-REFERENCE.md` for the mapping and corrections.
+This project restores the light portfolio layout and purple/blue chatbot interface shown in the original college project report.
 
-## Website files (upload these to the repository root)
+## Website
+- `index.html` — portfolio home, About, Projects, Team and Contact sections
+- `style.css` and `script.js` — responsive layout and navigation
+- `services.html` — chatbot page
+- `chat.css` and `chat.js` — chatbot styling and demo recommendations
+- `static/img/` — visual reference crops and fallback avatar
 
-- `index.html` — Flick Fusion project homepage, including Home, About, Projects, Team and Contact sections.
-- `style.css` — responsive styling. The original report's HTML linked to `style.css`, but the report did not include the stylesheet source; this stylesheet has been recreated so the site is styled correctly.
-- `script.js` — mobile navigation, active section highlighting and footer year.
-- `services.html` — movie recommendation chatbot page.
-- `chat.js` — browser chatbot demo with sample movie suggestions; can call a separately hosted Rasa REST webhook when configured.
-- `.nojekyll` — tells GitHub Pages not to run Jekyll processing on the static files.
+## GitHub Pages
+Upload the contents of this folder to the root of your `Flick-Fusion-New` repository. GitHub Pages can host the HTML, CSS and JavaScript frontend.
 
-## Backend source (not executed by GitHub Pages)
+## Rasa backend
+The `backend/` folder contains Rasa project configuration. GitHub Pages does not run Python/Rasa. To connect the chatbot to a live Rasa server:
+1. Deploy the Rasa server separately.
+2. Enable the REST channel in `backend/credentials.yml`.
+3. Put the public REST webhook URL into `RASA_SERVER_URL` in `chat.js`.
+4. Configure CORS on the Rasa server to allow your GitHub Pages domain.
 
-The `backend/` folder contains the Rasa/Python files transcribed from the original report. GitHub Pages only serves static HTML, CSS, JavaScript and assets; it does not run Python/Rasa services. The chatbot page therefore works in demo mode until a Rasa server is separately hosted and its REST webhook URL is configured in `chat.js`.
-
-The RapidAPI key shown in the report has deliberately NOT been copied into the new files. The backend reads `RAPIDAPI_KEY` from a server-side environment variable. Never publish API keys in a public GitHub repository.
-
-## Publish on GitHub Pages
-
-1. Open the `Flick-Fusion` repository.
-2. Remove the old root-level project files, then upload the contents of this folder (not the enclosing folder itself) into the repository root.
-3. Commit the upload to the branch currently selected in **Settings → Pages** (normally `main`, folder `/ (root)`).
-4. Keep `index.html`, `style.css`, `script.js`, `services.html`, and `chat.js` together in the repository root.
-5. Wait for the Pages deployment to finish, then hard-refresh the published site.
-
-The backend folder may stay in the repository as source/documentation, but it will not run on GitHub Pages.
+Until a Rasa server URL is configured, the chat page uses built-in sample movie recommendations.

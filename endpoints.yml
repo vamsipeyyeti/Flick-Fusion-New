@@ -1,2 +1,3 @@
-action_endpoint:
-  url: "http://localhost:5055/webhook"
+# Add an action endpoint here only if you create a custom action server.
+# action_endpoint:
+#   url: "http://localhost:5055/webhook"

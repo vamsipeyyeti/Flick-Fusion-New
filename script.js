@@ -1,28 +1,30 @@
 const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-if (menuToggle && navLinks) {
+const navMenu = document.getElementById('navMenu');
+if (menuToggle && navMenu) {
   menuToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.textContent = isOpen ? '×' : '☰';
+    const open = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? '×' : '☰';
   });
-  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
+  navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navMenu.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.textContent = '☰';
   }));
 }
-const year = document.getElementById('year');
-if (year) year.textContent = new Date().getFullYear();
 const sections = document.querySelectorAll('main section[id]');
-const pageLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-if ('IntersectionObserver' in window && sections.length) {
+const links = document.querySelectorAll('.nav-link');
+if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        pageLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
-      }
+      if (entry.isIntersecting) links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
     });
   }, { rootMargin: '-35% 0px -55% 0px' });
   sections.forEach(section => observer.observe(section));
 }
+const contactForm = document.getElementById('contactForm');
+if (contactForm) contactForm.addEventListener('submit', event => {
+  event.preventDefault();
+  document.getElementById('formNote').textContent = 'Thanks! This sample form is ready to be connected to an email service.';
+  contactForm.reset();
+});

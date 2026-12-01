@@ -1,44 +1,60 @@
-// Set this to your publicly hosted Rasa REST webhook to connect the live bot.
-// Example: const RASA_SERVER_URL = 'https://your-rasa-server.example.com/webhooks/rest/webhook';
+// Optional: add your deployed Rasa REST webhook URL here.
+// Example: const RASA_SERVER_URL = 'https://your-rasa-host/webhooks/rest/webhook';
 const RASA_SERVER_URL = '';
-const senderId = `flick-${Date.now()}`;
-const log = document.getElementById('chatLog');
+const sender = `flickfusion-${Date.now()}`;
+const messages = document.getElementById('chatMessages');
 const form = document.getElementById('chatForm');
 const input = document.getElementById('chatInput');
-function addBubble(text, type) {
+const quickReplies = document.getElementById('quickReplies');
+
+function addMessage(text, type) {
   const bubble = document.createElement('div');
-  bubble.className = `bubble ${type}`;
-  bubble.textContent = text;
-  log.appendChild(bubble);
-  log.scrollTop = log.scrollHeight;
+  bubble.className = `message ${type}-message`;
+  const p = document.createElement('p');
+  p.textContent = text;
+  bubble.appendChild(p);
+  messages.appendChild(bubble);
+  messages.scrollTop = messages.scrollHeight;
 }
-function sampleReply(message) {
+function recommendations(message) {
   const q = message.toLowerCase();
-  if (q.includes('sci') || q.includes('space')) return 'Here are a few sci-fi picks: Interstellar, Arrival, The Martian, Dune, and Edge of Tomorrow. Want another genre?';
-  if (q.includes('romance') || q.includes('romantic') || q.includes('comedy')) return 'Try these feel-good picks: About Time, The Proposal, Crazy Rich Asians, 10 Things I Hate About You, and Notting Hill.';
-  if (q.includes('thriller') || q.includes('mystery')) return 'For a gripping thriller: Prisoners, Gone Girl, Shutter Island, Knives Out, and Zodiac.';
-  if (q.includes('horror') || q.includes('scary')) return 'For a spooky night: The Conjuring, A Quiet Place, Get Out, The Others, and Hereditary.';
-  if (q.includes('action')) return 'For action: Mad Max: Fury Road, John Wick, Top Gun: Maverick, Mission: Impossible – Fallout, and The Dark Knight.';
-  if (q.includes('hello') || q.includes('hi')) return 'Hello! Tell me a genre or mood — sci-fi, romance, thriller, horror or action — and I’ll suggest some movies.';
-  return 'Tell me a genre or mood (for example: sci-fi, romantic comedy, thriller, horror or action), and I’ll suggest movies for you.';
+  if (q.includes('sci') || q.includes('space')) return 'Great choice! Try Interstellar, Arrival, The Martian, Dune, or Edge of Tomorrow. What mood are you looking for: dark, lighthearted, mysterious, or thrilling?';
+  if (q.includes('romance') || q.includes('romantic') || q.includes('comedy')) return 'For romance and laughs, try About Time, The Proposal, Crazy Rich Asians, 10 Things I Hate About You, or Notting Hill. Would you like another genre?';
+  if (q.includes('thriller') || q.includes('mystery')) return 'For a gripping thriller, try Prisoners, Gone Girl, Shutter Island, Knives Out, or Zodiac. Do you prefer a dark or mysterious mood?';
+  if (q.includes('horror') || q.includes('scary')) return 'For a spooky night, try The Conjuring, A Quiet Place, Get Out, The Others, or Hereditary. Want something more chilling?';
+  if (q.includes('action')) return 'For action and adventure, try Mad Max: Fury Road, John Wick, Top Gun: Maverick, Mission: Impossible – Fallout, or The Dark Knight.';
+  if (q.includes('dark') || q.includes('chilling') || q.includes('mysterious') || q.includes('lighthearted')) return `A ${q} mood — got it! Tell me a genre (Sci-Fi, Romantic Comedy, Thriller, Horror, or Action) and I'll narrow down the movie picks.`;
+  if (q.includes('hi') || q.includes('hello')) return 'Hello! Choose a genre below or type the kind of movie you want to watch.';
+  return 'Tell me a genre or mood, such as Sci-Fi, Romantic Comedy, Thriller, Horror, Action, dark, or lighthearted.';
 }
-async function sendMessage(message) {
-  if (!message.trim()) return;
-  addBubble(message, 'user');
+async function sendMessage(text) {
+  if (!text.trim()) return;
+  addMessage(text, 'user');
+  if (quickReplies) quickReplies.remove();
   if (RASA_SERVER_URL) {
     try {
-      const response = await fetch(RASA_SERVER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sender: senderId, message }) });
-      if (!response.ok) throw new Error(`Rasa returned ${response.status}`);
+      const response = await fetch(RASA_SERVER_URL, {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({sender, message: text})
+      });
+      if (!response.ok) throw new Error(`Rasa server error: ${response.status}`);
       const replies = await response.json();
-      if (Array.isArray(replies) && replies.length) replies.forEach(reply => { if (reply.text) addBubble(reply.text, 'bot'); });
-      else addBubble('I did not receive a text response. Please try another message.', 'bot');
-      return;
+      if (Array.isArray(replies) && replies.some(item => item.text)) {
+        replies.forEach(item => { if (item.text) addMessage(item.text, 'bot'); });
+      } else addMessage('I did not receive a text response. Please try again.', 'bot');
     } catch (error) {
-      addBubble('Could not reach the Rasa server. Check the server URL, CORS settings and whether the server is online.', 'bot');
-      return;
+      addMessage('I could not connect to the Rasa server. The demo recommendations are shown instead: ' + recommendations(text), 'bot');
     }
+  } else {
+    addMessage(recommendations(text), 'bot');
   }
-  addBubble(sampleReply(message), 'bot');
 }
-form.addEventListener('submit', event => { event.preventDefault(); const message = input.value.trim(); if (!message) return; input.value = ''; sendMessage(message); });
-document.querySelectorAll('.option').forEach(button => button.addEventListener('click', () => sendMessage(button.dataset.message)));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  sendMessage(text);
+});
+document.querySelectorAll('.quick-reply').forEach(button => button.addEventListener('click', () => sendMessage(button.dataset.message)));
+document.getElementById('restartChat').addEventListener('click', () => location.reload());

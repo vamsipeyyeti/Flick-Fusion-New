@@ -1,26 +1,8 @@
 version: "3.1"
 stories:
-- story: genre selection and mood setting
-steps:
-- intent: choose_genre
-- action: utter_choose_genre
-- intent: choose_genre  # User selects a genre
-- action: action_get_ai_response  # Process the genre selection
-- intent: set_mood
-- action: utter_choose_mood  # Ask for mood selection
-- intent: set_mood  # User selects mood
-- action: action_get_ai_response  # Process mood selection
-- story: changing the plot direction
-steps:
-- intent: change_plot
-- action: utter_change_story_direction  # Ask if they want to change the plot
-- intent: change_plot  # User indicates they want to change
-- action: action_get_ai_response  # Process plot change
-- story: continue current story
-steps:
-- intent: continue_story
-- action: action_get_ai_response  # Continue the story
-- story: fallback response
-steps:
-- intent: nlu_fallback
-- action: utter_default_fallback  # Handle fallback
+  - story: user asks for a genre
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: choose_genre
+      - action: utter_choose_genre

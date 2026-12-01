@@ -3,55 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Flick Fusion — a movie discovery project built with HTML, CSS, JavaScript, Python and Rasa.">
-  <title>Flick Fusion | Movie Discovery</title>
+  <meta name="description" content="Flick Fusion - a movie recommendation chatbot project built with web technologies and Rasa.">
+  <title>Flick Fusion</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="shortcut icon" href="./static/img/bot-avatar.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home"><span class="brand-mark">F</span> Flick<span>Fusion</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <div class="nav-links" id="navLinks">
-        <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#team">Team</a><a href="#contact">Contact</a>
-        <a class="nav-cta" href="./services.html">Try the chatbot <span>↗</span></a>
-      </div>
-    </nav>
-  </header>
-  <main>
-    <section class="hero wrap" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> A movie discovery project</p>
-        <h1>Find your next<br><span>favourite film.</span></h1>
-        <p class="hero-lead">We are <strong>Flick Fusion</strong> — a student development team exploring movie recommendations through conversational AI.</p>
-        <p class="hero-description">Tell the chatbot what you feel like watching. Choose a genre or mood and discover movie titles without endless scrolling.</p>
-        <div class="hero-actions"><a class="button button-primary" href="./services.html">Explore Flick Fusion <span>→</span></a><a class="text-link" href="#about">Discover the project ↓</a></div>
-        <div class="hero-meta"><span>HTML · CSS · JavaScript</span><span>Python · Rasa</span></div>
-      </div>
-      <div class="hero-art" aria-label="Decorative movie poster illustration">
-        <div class="poster poster-back"><span>THE NEXT<br>CHAPTER</span><i>✦</i></div>
-        <div class="poster poster-front"><div class="poster-top">FLICK FUSION <span>✦</span></div><div class="poster-orbit"></div><div class="poster-title">YOUR<br>NEXT<br><em>STORY.</em></div><div class="poster-bottom">PICK A MOOD. FIND A MOVIE.</div></div>
-        <div class="floating-note">Tonight's<br><b>movie?</b> 🍿</div>
-      </div>
-    </section>
-    <section class="section section-dark" id="about">
-      <div class="wrap">
-        <div class="section-heading"><p class="eyebrow">01 / ABOUT THE PROJECT</p><h2>Less searching.<br><span>More watching.</span></h2></div>
-        <div class="about-grid"><div><h3>What is Flick Fusion?</h3><p>Flick Fusion is a conversational movie recommendation project. It aims to make movie discovery simple by suggesting titles based on a user's preferred genre, mood or theme.</p><p>The interface is built with HTML, CSS and JavaScript, while a Python-based Rasa chatbot handles conversational input and responses.</p></div><div class="feature-list"><article><span>01</span><div><h4>Choose a genre</h4><p>Explore options such as sci-fi, romance, thriller and more.</p></div></article><article><span>02</span><div><h4>Set the mood</h4><p>Describe the kind of movie experience you're in the mood for.</p></div></article><article><span>03</span><div><h4>Get suggestions</h4><p>Receive movie recommendations matched to your choices.</p></div></article></div></div>
-        <div class="tech-block"><p class="eyebrow">TECHNOLOGIES USED</p><div class="tech-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span><span>Python</span><span>Rasa Framework</span><span>MySQL</span></div></div>
-      </div>
-    </section>
-    <section class="section wrap" id="projects">
-      <div class="section-heading"><p class="eyebrow">02 / PROJECT SNAPSHOT</p><h2>Built to make<br><span>discovery easier.</span></h2></div>
-      <div class="stats-grid"><article class="stat-card"><strong>01</strong><h3>Movie discovery</h3><p>A simple flow for finding films by preference.</p></article><article class="stat-card"><strong>02</strong><h3>Conversational AI</h3><p>A Rasa-powered chatbot concept for natural interaction.</p></article><article class="stat-card"><strong>03</strong><h3>Responsive UI</h3><p>A web interface designed for desktop and mobile screens.</p></article></div>
-    </section>
-    <section class="section section-soft" id="team"><div class="wrap"><div class="section-heading"><p class="eyebrow">03 / THE PEOPLE</p><h2>Meet the <span>team.</span></h2><p class="heading-note">The people behind the Flick Fusion project.</p></div><div class="team-grid"><article class="team-card"><div class="member-avatar avatar-one">SS</div><h3>R. Siva Sai</h3><p>Frontend Developer</p></article><article class="team-card"><div class="member-avatar avatar-two">VK</div><h3>P. Vamsi Krishna</h3><p>Backend Developer</p></article><article class="team-card"><div class="member-avatar avatar-three">SS</div><h3>J. Siva Shankar</h3><p>Server Developer &amp; Documentation</p></article></div></div></section>
-    <section class="section wrap contact-section" id="contact"><div class="contact-panel"><div><p class="eyebrow">04 / GET IN TOUCH</p><h2>Have a project<br>in mind?</h2><p>We'd be happy to hear from you. Reach out to discuss the project or share feedback.</p></div><div class="contact-details"><a href="mailto:peyyetivamsikrishna@gmail.com">peyyetivamsikrishna@gmail.com ↗</a><a href="tel:+917995190154">+91 79951 90154</a><a class="button button-light" href="./services.html">Try the chatbot →</a></div></div></section>
-  </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark">F</span> Flick<span>Fusion</span></a><p>Student project · Movie discovery with conversational AI</p><a href="https://packetprep.com/" target="_blank" rel="noopener">Internship reference: Packetprep ↗</a><span>© <span id="year"></span> Flick Fusion</span></div></footer>
+  <div class="container">
+    <header class="site-header" id="header">
+      <a class="brand" href="#home">Flick Fusion</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-menu" id="navMenu">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#Team">Team</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-cta" href="./services.html">Fusion's Gpt <i class="uil uil-setting"></i></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-copy">
+          <span class="project-tag">Flick Fusion</span>
+          <h1>We are <span>Developers</span></h1>
+          <p class="hero-description">Enthusiastic and driven project interns with hands-on experience in web development basics. Passionate about creating visually appealing, user-centered designs and continuously learning industry best practices to enhance user experience.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">Hire Us</a>
+            <a class="button button-light" href="./services.html">Fusion's ChatGpt <i class="uil uil-setting"></i></a>
+          </div>
+          <div class="social-icons" aria-label="Social links">
+            <a class="social-icon" href="https://www.instagram.com/" aria-label="Instagram"><i class="uil uil-instagram"></i></a>
+            <a class="social-icon" href="https://www.linkedin.com/" aria-label="LinkedIn"><i class="uil uil-linkedin-alt"></i></a>
+            <a class="social-icon" href="https://twitter.com/" aria-label="Twitter"><i class="uil uil-twitter"></i></a>
+            <a class="social-icon" href="https://github.com/" aria-label="GitHub"><i class="uil uil-github-alt"></i></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="avatar-ring">
+            <img src="./static/img/anime-avatar-reference.png" alt="Anime-style project avatar" onerror="this.src='./static/img/bot-avatar.svg'">
+          </div>
+        </div>
+        <a class="scroll-down" href="#about"><i class="uil uil-mouse-alt"></i><span>Scroll Down</span></a>
+      </section>
+
+      <section class="section content-section" id="about">
+        <div class="section-heading"><h2>About Us</h2><p>What powers Flick Fusion</p></div>
+        <div class="about-grid">
+          <article class="about-intro">
+            <h3>My introduction</h3>
+            <p>Our team brings expertise in HTML, CSS and JavaScript, along with frameworks such as Bootstrap. For this project, we implemented core web technologies alongside a Python-based Rasa chatbot for conversational AI. Rasa's NLU and dialogue management help the bot understand user preferences and guide movie recommendations.</p>
+          </article>
+          <div class="skills-column">
+            <article class="skill-card"><h3>Client Side</h3><div class="skill-tags"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span></div></article>
+            <article class="skill-card"><h3>Server Side</h3><div class="skill-tags"><span>Python</span><span>Rasa Framework</span></div></article>
+            <article class="skill-card"><h3>Database</h3><div class="skill-tags"><span>MySQL</span><span>Rasa Domain Data</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section content-section" id="projects">
+        <div class="section-heading"><h2>Projects</h2><p>Our development experience</p></div>
+        <div class="project-grid">
+          <article class="project-card"><i class="uil uil-briefcase-alt"></i><h3>Completed</h3><p>3 Finished Projects</p></article>
+          <article class="project-card"><i class="uil uil-users-alt"></i><h3>Clients</h3><p>Happy Clients</p></article>
+          <article class="project-card"><i class="uil uil-award"></i><h3>Experience</h3><p>3 Months Internship</p></article>
+        </div>
+      </section>
+
+      <section class="section content-section" id="Team">
+        <div class="section-heading"><h2>Team</h2><p>Meet the project team</p></div>
+        <div class="team-grid">
+          <article class="team-card"><div class="team-avatar">RS</div><h3>R. Siva Sai</h3><p>Frontend Developer</p></article>
+          <article class="team-card"><div class="team-avatar">PV</div><h3>P. Vamsi Krishna</h3><p>Backend Developer</p></article>
+          <article class="team-card"><div class="team-avatar">JS</div><h3>J. Siva Shankar</h3><p>Server Developer &amp; Documentation</p></article>
+        </div>
+      </section>
+
+      <section class="section content-section" id="contact">
+        <div class="section-heading"><h2>Get in touch</h2><p>Do you have a project in your mind? Contact us here.</p></div>
+        <div class="contact-grid">
+          <article class="contact-info"><h3>Find Us <i class="uil uil-corner-right-down"></i></h3><p><i class="uil uil-envelope"></i> Email: <a href="mailto:peyyetivamsikrishna@gmail.com">peyyetivamsikrishna@gmail.com</a></p><p><i class="uil uil-phone"></i> +91 79951 90154</p></article>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row"><input type="text" placeholder="Name" aria-label="Name" required><input type="email" placeholder="Email" aria-label="Email" required></div>
+            <textarea placeholder="Message" aria-label="Message" rows="5" required></textarea>
+            <button class="button button-primary" type="submit">Send <i class="uil uil-message"></i></button>
+            <p class="form-note" id="formNote" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="#home">Flick Fusion</a>
+      <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#Team">Team</a><a href="#contact">Contact</a></div>
+      <p>Flick Fusion · Movie Recommendation Chatbot Project</p>
+    </footer>
+  </div>
   <script src="./script.js"></script>
 </body>
 </html>
