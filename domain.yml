@@ -1,17 +1,26 @@
+
 version: "3.1"
+
 intents:
   - greet
   - choose_genre
   - set_mood
   - nlu_fallback
+
 responses:
+
   utter_greet:
     - text: "Hello! Welcome to Flick Fusion. Which movie genre do you like?"
+
   utter_choose_genre:
     - text: "Choose a genre: Sci-Fi, Romantic Comedy, Thriller, Horror, or Action."
+
   utter_default:
     - text: "Sorry, I didn't understand. Please tell me a genre or mood."
-actions: []
+
+actions:
+  - action_get_ai_response
+
 session_config:
   session_expiration_time: 60
   carry_over_slots_to_new_session: true
