@@ -1,8 +1,21 @@
+
 version: "3.1"
+
 stories:
-  - story: user asks for a genre
+
+  - story: User asks for a movie genre
     steps:
       - intent: greet
       - action: utter_greet
       - intent: choose_genre
       - action: utter_choose_genre
+
+  - story: User asks for movie recommendations
+    steps:
+      - intent: choose_genre
+      - action: action_get_ai_response
+
+  - story: User describes a movie mood
+    steps:
+      - intent: set_mood
+      - action: action_get_ai_response
