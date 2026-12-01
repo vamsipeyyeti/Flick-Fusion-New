@@ -1,231 +1,104 @@
 
-/* =====================================
-   FLICK FUSION - MOVIE CHATBOT
-===================================== */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flick Fusion - Movie Recommendation Assistant</title>
 
-// Add your deployed Rasa REST webhook URL when available.
-const RASA_SERVER_URL = '';
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./chat.css">
 
-const sender = `flickfusion-${Date.now()}`;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-const messages = document.getElementById('chatMessages');
-const form = document.getElementById('chatForm');
-const input = document.getElementById('chatInput');
-const quickReplies = document.getElementById('quickReplies');
-const restartButton = document.getElementById('restartChat');
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
 
-// Check that the chatbot elements exist.
-if (messages && form && input) {
+<body class="chat-page">
 
-  /* =====================================
-     DISPLAY CHAT MESSAGES
-  ===================================== */
+  <header class="chat-site-header">
+    <a class="chat-brand" href="./index.html">
+      ← <span>Flick Fusion</span>
+    </a>
+    <span class="chat-subtitle">Movie Recommendation Assistant</span>
+  </header>
 
-  function addMessage(text, type) {
-    const bubble = document.createElement('div');
-    bubble.className = `message ${type}-message`;
+  <!-- Floating Robot Button -->
+  <button
+    id="chatLauncher"
+    class="chat-launcher"
+    type="button"
+    aria-label="Open Flick Fusion chat"
+    title="Chat with Flick Fusion"
+  >
+    <img src="./bot-avatar.svg" alt="Flick Fusion robot">
+  </button>
 
-    const paragraph = document.createElement('p');
-    paragraph.textContent = text;
+  <!-- Chat Window: Hidden until robot is clicked -->
+  <main class="chat-main" id="chatMain" hidden>
+    <section class="chat-panel" aria-label="Flick Fusion chatbot">
 
-    bubble.appendChild(paragraph);
-    messages.appendChild(bubble);
+      <div class="chat-header">
+        <div class="bot-mark">FF</div>
 
-    messages.scrollTop = messages.scrollHeight;
-  }
+        <div>
+          <h1>Flick Fusion</h1>
+          <p><span class="online-dot"></span>Your movie buddy is online</p>
+        </div>
 
-  /* =====================================
-     MOVIE RECOMMENDATIONS
-  ===================================== */
+        <button id="restartChat" class="restart-button"
+          type="button" title="Restart chat" aria-label="Restart chat">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
 
-  function recommendations(message) {
-    const q = message.toLowerCase().trim();
+        <button id="closeChat" class="restart-button"
+          type="button" title="Close chat" aria-label="Close chat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-    if (q.includes('sci') || q.includes('space')) {
-      return 'Great choice! Try Interstellar, Arrival, The Martian, Dune, or Edge of Tomorrow. What mood are you looking for: dark, lighthearted, mysterious, or thrilling?';
-    }
+      <div class="chat-messages" id="chatMessages"
+        aria-live="polite" aria-relevant="additions text">
 
-    if (
-      q.includes('romance') ||
-      q.includes('romantic') ||
-      q.includes('comedy')
-    ) {
-      return 'For romance and laughs, try About Time, The Proposal, Crazy Rich Asians, 10 Things I Hate About You, or Notting Hill. Would you like another genre?';
-    }
-
-    if (
-      q.includes('thriller') ||
-      q.includes('mystery')
-    ) {
-      return 'For a gripping thriller, try Prisoners, Gone Girl, Shutter Island, Knives Out, or Zodiac. Do you prefer a dark or mysterious mood?';
-    }
-
-    if (
-      q.includes('horror') ||
-      q.includes('scary')
-    ) {
-      return 'For a spooky night, try The Conjuring, A Quiet Place, Get Out, The Others, or Hereditary. Want something more chilling?';
-    }
-
-    if (
-      q.includes('action') ||
-      q.includes('adventure')
-    ) {
-      return 'For action and adventure, try Mad Max: Fury Road, John Wick, Top Gun: Maverick, Mission: Impossible – Fallout, or The Dark Knight.';
-    }
-
-    if (
-      q.includes('dark') ||
-      q.includes('chilling') ||
-      q.includes('mysterious') ||
-      q.includes('lighthearted')
-    ) {
-      return `A ${q} mood — got it! Tell me a genre (Sci-Fi, Romantic Comedy, Thriller, Horror, or Action) and I'll narrow down the movie picks.`;
-    }
-
-    if (
-      q === 'hi' ||
-      q === 'hello' ||
-      q.includes('hey')
-    ) {
-      return 'Hello! Welcome to Flick Fusion. Choose a genre below or tell me what kind of movie you want to watch.';
-    }
-
-    return 'Tell me a genre or mood, such as Sci-Fi, Romantic Comedy, Thriller, Horror, Action, dark, or lighthearted.';
-  }
-
-  /* =====================================
-     REMOVE QUICK REPLIES
-  ===================================== */
-
-  function removeQuickReplies() {
-    if (quickReplies && quickReplies.isConnected) {
-      quickReplies.remove();
-    }
-  }
-
-  /* =====================================
-     SEND MESSAGE
-  ===================================== */
-
-  async function sendMessage(text) {
-    const userMessage = text.trim();
-
-    if (!userMessage) return;
-
-    addMessage(userMessage, 'user');
-    removeQuickReplies();
-
-    // Demo mode: no backend connection required.
-    if (!RASA_SERVER_URL) {
-      addMessage(recommendations(userMessage), 'bot');
-      return;
-    }
-
-    // Connect to the Rasa server if configured.
-    try {
-      const response = await fetch(RASA_SERVER_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          sender: sender,
-          message: userMessage
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const replies = await response.json();
-
-      if (
-        Array.isArray(replies) &&
-        replies.some(item => item && item.text)
-      ) {
-        replies.forEach(item => {
-          if (item && item.text) {
-            addMessage(item.text, 'bot');
-          }
-        });
-      } else {
-        addMessage(
-          'I did not receive a response. Please try again.',
-          'bot'
-        );
-      }
-
-    } catch (error) {
-      console.error('Chatbot connection error:', error);
-
-      addMessage(
-        'I could not connect to the movie assistant server. Here are some demo recommendations: ' +
-        recommendations(userMessage),
-        'bot'
-      );
-    }
-  }
-
-  /* =====================================
-     CHAT FORM SUBMISSION
-  ===================================== */
-
-  form.addEventListener('submit', function(event) {
-    event.preventDefault();
-
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    input.value = '';
-    sendMessage(text);
-  });
-
-  /* =====================================
-     QUICK REPLY BUTTONS
-  ===================================== */
-
-  document.querySelectorAll('.quick-reply').forEach(button => {
-    button.addEventListener('click', function() {
-      const message = this.dataset.message;
-
-      if (message) {
-        sendMessage(message);
-      }
-    });
-  });
-
-  /* =====================================
-     RESTART CHAT
-  ===================================== */
-
-  if (restartButton) {
-    restartButton.addEventListener('click', function() {
-      messages.innerHTML = `
         <div class="message bot-message">
-          <p>Hey there 👋 Welcome to Flick Fusion! I can help you discover a movie. Which genre would you like to explore?</p>
+          <p>
+            Hey there 👋 Welcome to Flick Fusion!
+            I can help you discover a movie.
+            Which genre would you like to explore?
+          </p>
         </div>
+
         <div class="quick-replies" id="quickReplies">
-          <button class="quick-reply" data-message="Sci-Fi">Sci-Fi</button>
-          <button class="quick-reply" data-message="Romantic Comedy">Romantic Comedy</button>
-          <button class="quick-reply" data-message="Thriller">Thriller</button>
-          <button class="quick-reply" data-message="Horror">Horror</button>
-          <button class="quick-reply" data-message="Action Adventure">Action - Adventure</button>
+          <button class="quick-reply" type="button" data-message="Sci-Fi">Sci-Fi</button>
+          <button class="quick-reply" type="button" data-message="Romantic Comedy">Romantic Comedy</button>
+          <button class="quick-reply" type="button" data-message="Thriller">Thriller</button>
+          <button class="quick-reply" type="button" data-message="Horror">Horror</button>
+          <button class="quick-reply" type="button" data-message="Action Adventure">Action - Adventure</button>
         </div>
-      `;
+      </div>
 
-      // Restore quick reply functionality.
-      messages.querySelectorAll('.quick-reply').forEach(button => {
-        button.addEventListener('click', function() {
-          const message = this.dataset.message;
+      <form class="chat-input-area" id="chatForm">
+        <input
+          id="chatInput"
+          type="text"
+          placeholder="Type a message..."
+          autocomplete="off"
+          aria-label="Type a message"
+          required
+        >
+        <button type="submit" aria-label="Send message">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
 
-          if (message) {
-            sendMessage(message);
-          }
-        });
-      });
-    });
-  }
-}
+      <p class="chat-footnote">
+        Flick Fusion · Movie recommendations based on your taste
+      </p>
+    </section>
+  </main>
+
+  <script src="./chat.js" defer></script>
+</body>
+</html>
