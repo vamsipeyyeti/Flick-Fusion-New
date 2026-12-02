@@ -127,3 +127,94 @@ window.addEventListener('resize', function() {
   }
 
 });
+
+
+/* =====================================
+   FLICK FUSION - PARTICLE TRAIL CURSOR
+===================================== */
+
+(() => {
+  // Disable on touch devices
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.id = "cursor-particles";
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+
+  const colors = [
+    "#7054e8",
+    "#00c6ff",
+    "#ff4fd8",
+    "#a78bfa"
+  ];
+
+  function resizeCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = window.innerWidth * ratio;
+    canvas.height = window.innerHeight * ratio;
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  window.addEventListener("mousemove", (event) => {
+    for (let i = 0; i < 3; i++) {
+      particles.push({
+        x: event.clientX,
+        y: event.clientY,
+        size: Math.random() * 4 + 2,
+        speedX: (Math.random() - 0.5) * 2,
+        speedY: (Math.random() - 0.5) * 2,
+        life: 1,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    if (particles.length > 180) {
+      particles.splice(0, particles.length - 180);
+    }
+  });
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    particles.forEach((particle) => {
+      particle.x += particle.speedX;
+      particle.y += particle.speedY;
+      particle.life -= 0.018;
+      particle.size *= 0.985;
+
+      ctx.globalAlpha = Math.max(particle.life, 0);
+      ctx.fillStyle = particle.color;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = particle.color;
+
+      ctx.beginPath();
+      ctx.arc(
+        particle.x,
+        particle.y,
+        particle.size,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    particles = particles.filter(particle => particle.life > 0);
+
+    requestAnimationFrame(animateParticles);
+  }
+
+  animateParticles();
+})();
