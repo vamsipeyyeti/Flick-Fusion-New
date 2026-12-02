@@ -11,9 +11,8 @@
   --purple: #7054e8;
   --purple-dark: #5c43cf;
   --ink: #3f4148;
-  --muted: #747782;
+  --muted: #85818f;
   --line: #ececf1;
-  --soft: #f8f8fb;
   --bot-bg: #f0edff;
 }
 
@@ -39,7 +38,7 @@ body.chat-page {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, .94);
   backdrop-filter: blur(12px);
 }
 
@@ -58,7 +57,7 @@ body.chat-page {
   font-size: 13px;
 }
 
-/* FLOATING ROBOT BUTTON */
+/* FLOATING ROBOT */
 
 .chat-launcher {
   position: fixed;
@@ -71,7 +70,7 @@ body.chat-page {
   border: 0;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .3);
   cursor: pointer;
   overflow: hidden;
   transition: transform .25s ease;
@@ -97,7 +96,7 @@ body.chat-page {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(20, 16, 35, 0.28);
+  background: rgba(20, 16, 35, .28);
   backdrop-filter: blur(3px);
 }
 
@@ -137,9 +136,9 @@ body.chat-page #chatMain[hidden] {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.4);
+  border: 1px solid rgba(255, 255, 255, .4);
   border-radius: 50%;
-  background: rgba(255,255,255,.2);
+  background: rgba(255, 255, 255, .2);
   font-size: 15px;
   font-weight: 700;
 }
@@ -183,7 +182,7 @@ body.chat-page #chatMain[hidden] {
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgba(255,255,255,.17);
+  background: rgba(255, 255, 255, .17);
   color: #fff;
   font-size: 15px;
   cursor: pointer;
@@ -191,10 +190,10 @@ body.chat-page #chatMain[hidden] {
 }
 
 .restart-button:hover {
-  background: rgba(255,255,255,.3);
+  background: rgba(255, 255, 255, .3);
 }
 
-/* MESSAGE AREA */
+/* CHAT MESSAGES */
 
 .chat-messages {
   flex: 1;
@@ -219,7 +218,7 @@ body.chat-page #chatMain[hidden] {
 .message {
   width: fit-content;
   max-width: 86%;
-  margin-bottom: 14px;
+  margin-bottom: 13px;
   padding: 11px 14px;
   border-radius: 15px;
   font-size: 13px;
@@ -257,7 +256,7 @@ body.chat-page #chatMain[hidden] {
 }
 
 .quick-reply {
-  padding: 8px 12px;
+  padding: 8px 13px;
   border: 1px solid #d8d0fa;
   border-radius: 20px;
   background: #fff;
@@ -275,74 +274,44 @@ body.chat-page #chatMain[hidden] {
   transform: translateY(-2px);
 }
 
-/* COMPACT MOVIE RECOMMENDATIONS
-   chat.js can use .movie-recommendations,
-   .movie-result and .movie-thumbnail.
-*/
+/* MOVIE RECOMMENDATIONS */
 
 .movie-recommendations {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  width: 100%;
-  margin: 8px 0 16px;
+  gap: 7px;
+  width: min(88%, 330px);
+  margin: 5px 0 16px;
+  animation: messageAppear .25s ease;
 }
 
 .movie-result {
   display: flex;
   align-items: center;
-  gap: 11px;
-  min-width: 0;
-  padding: 7px;
+  min-height: 38px;
+  padding: 9px 13px;
   border: 1px solid #eeebf8;
-  border-radius: 11px;
+  border-radius: 9px;
   background: #fff;
+  transition: background .2s ease, transform .2s ease;
 }
 
-.movie-thumbnail {
-  width: 43px;
-  height: 58px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  object-fit: cover;
-  background: #e8e5f2;
+.movie-result::before {
+  content: "🎬";
+  margin-right: 10px;
+  font-size: 13px;
+}
+
+.movie-result:hover {
+  background: #f3f0ff;
+  transform: translateX(3px);
 }
 
 .movie-result-name {
-  min-width: 0;
   color: var(--ink);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
-}
-
-/* TYPING INDICATOR */
-
-.typing-indicator {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  width: fit-content;
-  margin-bottom: 14px;
-  padding: 12px 15px;
-  border-radius: 15px;
-  background: var(--bot-bg);
-}
-
-.typing-indicator span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #8d7bd7;
-  animation: typingBounce .8s infinite alternate;
-}
-
-.typing-indicator span:nth-child(2) {
-  animation-delay: .2s;
-}
-
-.typing-indicator span:nth-child(3) {
-  animation-delay: .4s;
 }
 
 /* INPUT AREA */
@@ -374,6 +343,10 @@ body.chat-page #chatMain[hidden] {
 .chat-input-area input:focus {
   border-color: var(--purple);
   box-shadow: 0 0 0 3px rgba(112, 84, 232, .1);
+}
+
+.chat-input-area input:disabled {
+  opacity: .6;
 }
 
 .chat-input-area button {
@@ -414,20 +387,10 @@ body.chat-page #chatMain[hidden] {
     opacity: 0;
     transform: translateY(6px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-@keyframes typingBounce {
-  from {
-    opacity: .4;
-    transform: translateY(0);
-  }
   to {
     opacity: 1;
-    transform: translateY(-4px);
+    transform: translateY(0);
   }
 }
 
@@ -474,9 +437,8 @@ body.chat-page #chatMain[hidden] {
     bottom: 16px;
   }
 
-  .movie-thumbnail {
-    width: 39px;
-    height: 53px;
+  .movie-recommendations {
+    width: 92%;
   }
 }
 
