@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7054e8">
+
   <title>Flick Fusion - Movie Recommendation Assistant</title>
 
   <link rel="stylesheet" href="./style.css">
@@ -20,9 +22,11 @@
 
   <header class="chat-site-header">
     <a class="chat-brand" href="./index.html">
-      ← <span>Flick Fusion</span>
+      <span aria-hidden="true">←</span>
+      <span>Flick Fusion</span>
     </a>
-    <span class="chat-subtitle">Movie Recommendation Assistant</span>
+
+    <span class="chat-subtitle">Your Personal Movie Guide</span>
   </header>
 
   <!-- Floating Robot Button -->
@@ -32,73 +36,127 @@
     type="button"
     aria-label="Open Flick Fusion chat"
     title="Chat with Flick Fusion"
+    aria-controls="chatMain"
+    aria-expanded="false"
   >
     <img src="./bot-avatar.svg" alt="Flick Fusion robot">
   </button>
 
-  <!-- Chat Window: Hidden until robot is clicked -->
+  <!-- Chat Window -->
   <main class="chat-main" id="chatMain" hidden>
     <section class="chat-panel" aria-label="Flick Fusion chatbot">
 
+      <!-- Chat Header -->
       <div class="chat-header">
+
         <div class="bot-mark">FF</div>
 
-        <div>
+        <div class="chat-heading">
           <h1>Flick Fusion</h1>
-          <p><span class="online-dot"></span>Your movie buddy is online</p>
-        </div>
-
-        <button id="restartChat" class="restart-button"
-          type="button" title="Restart chat" aria-label="Restart chat">
-          <i class="fa-solid fa-rotate-right"></i>
-        </button>
-
-        <button id="closeChat" class="restart-button"
-          type="button" title="Close chat" aria-label="Close chat">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="chat-messages" id="chatMessages"
-        aria-live="polite" aria-relevant="additions text">
-
-        <div class="message bot-message">
           <p>
-            Hey there 👋 Welcome to Flick Fusion!
-            I can help you discover a movie.
-            Which genre would you like to explore?
+            <span class="online-dot"></span>
+            Ready to find your next favourite?
           </p>
         </div>
 
-        <div class="quick-replies" id="quickReplies">
-          <button class="quick-reply" type="button" data-message="Sci-Fi">Sci-Fi</button>
-          <button class="quick-reply" type="button" data-message="Romantic Comedy">Romantic Comedy</button>
-          <button class="quick-reply" type="button" data-message="Thriller">Thriller</button>
-          <button class="quick-reply" type="button" data-message="Horror">Horror</button>
-          <button class="quick-reply" type="button" data-message="Action Adventure">Action - Adventure</button>
+        <div class="chat-header-actions">
+          <button
+            id="restartChat"
+            class="restart-button"
+            type="button"
+            title="Restart conversation"
+            aria-label="Restart conversation"
+          >
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+
+          <button
+            id="closeChat"
+            class="restart-button"
+            type="button"
+            title="Close chat"
+            aria-label="Close chat"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
+
       </div>
 
+      <!-- Messages -->
+      <div
+        class="chat-messages"
+        id="chatMessages"
+        aria-live="polite"
+        aria-relevant="additions text"
+        aria-label="Chat conversation"
+      >
+
+        <div class="message bot-message">
+          <p>
+            Hey! 👋 Welcome to Flick Fusion.
+
+            <br><br>
+
+            What are you in the mood for today?
+            I'll help you find a movie you'll love! 🍿
+          </p>
+        </div>
+
+        <!-- Genre Quick Replies -->
+        <div class="quick-replies" id="quickReplies">
+
+          <button class="quick-reply" type="button" data-message="Sci-Fi">
+            🚀 Sci-Fi
+          </button>
+
+          <button class="quick-reply" type="button" data-message="Romantic Comedy">
+            ❤️ Romantic Comedy
+          </button>
+
+          <button class="quick-reply" type="button" data-message="Thriller">
+            🔍 Thriller
+          </button>
+
+          <button class="quick-reply" type="button" data-message="Horror">
+            👻 Horror
+          </button>
+
+          <button class="quick-reply" type="button" data-message="Action Adventure">
+            ⚡ Action & Adventure
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Chat Input -->
       <form class="chat-input-area" id="chatForm">
+
         <input
           id="chatInput"
           type="text"
-          placeholder="Type a message..."
+          placeholder="Tell me what you'd like to watch..."
           autocomplete="off"
-          aria-label="Type a message"
+          aria-label="Type your movie preference"
           required
         >
+
         <button type="submit" aria-label="Send message">
           <i class="fa-solid fa-paper-plane"></i>
         </button>
+
       </form>
 
       <p class="chat-footnote">
-        Flick Fusion · Movie recommendations based on your taste
+        <i class="fa-solid fa-film"></i>
+        Flick Fusion · Your movie buddy
       </p>
+
     </section>
   </main>
 
   <script src="./chat.js" defer></script>
+
 </body>
 </html>
