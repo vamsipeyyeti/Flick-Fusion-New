@@ -626,3 +626,177 @@ a {
     padding: 52px 5px;
   }
 }
+
+
+/* =========================================
+   FLICK FUSION - EXPLORE MOVIES BY GENRE
+========================================= */
+
+#genres {
+  padding: 90px 8%;
+  scroll-margin-top: 85px;
+}
+
+#genres .section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+#genres .section-heading h2 {
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+#genres .section-heading p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.genre-button {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease,
+              color .25s ease, box-shadow .25s ease;
+}
+
+.genre-button span {
+  font-size: 25px;
+}
+
+.genre-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(112, 84, 232, .15);
+  border-color: var(--purple);
+}
+
+.genre-button.active {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple);
+  box-shadow: 0 8px 22px rgba(112, 84, 232, .25);
+}
+
+.genre-button:focus-visible {
+  outline: 3px solid var(--purple-dark);
+  outline-offset: 4px;
+}
+
+.selected-genre {
+  text-align: center;
+  margin: 30px 0 18px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.selected-genre strong {
+  color: var(--purple);
+}
+
+.movie-status {
+  text-align: center;
+  color: var(--muted);
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.movie-card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-card-content {
+  padding: 14px;
+}
+
+.movie-card-content h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.movie-card-content p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.movie-rating {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  #genres {
+    padding: 65px 5%;
+  }
+
+  .genre-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .genre-button {
+    min-height: 72px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .genre-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .genre-button {
+    gap: 7px;
+    font-size: 13px;
+  }
+}
