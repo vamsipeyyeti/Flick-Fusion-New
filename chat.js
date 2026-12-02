@@ -1,65 +1,41 @@
 
 /* =====================================
    FLICK FUSION - MOVIE CHATBOT
+   Frontend Only - Demo Recommendations
 ===================================== */
-
-// Add your deployed Rasa REST webhook URL here.
-// Example: https://your-server.com/webhooks/rest/webhook
-const RASA_SERVER_URL = '';
 
 const sender = `flickfusion-${Date.now()}`;
 
 const messages = document.getElementById('chatMessages');
 const form = document.getElementById('chatForm');
 const input = document.getElementById('chatInput');
-const restartButton = document.getElementById('restartChat');
 
 const launcher = document.getElementById('chatLauncher');
 const chatMain = document.getElementById('chatMain');
 const closeButton = document.getElementById('closeChat');
+const restartButton = document.getElementById('restartChat');
 
 if (messages && form && input && launcher && chatMain) {
 
-  /* =====================================
-     OPEN AND CLOSE CHAT
-  ===================================== */
-
+  // OPEN CHAT
   function openChat() {
     chatMain.hidden = false;
     launcher.hidden = true;
-    launcher.setAttribute('aria-expanded', 'true');
-
-    setTimeout(() => input.focus(), 100);
+    input.focus();
   }
 
+  // CLOSE CHAT
   function closeChat() {
     chatMain.hidden = true;
     launcher.hidden = false;
-    launcher.setAttribute('aria-expanded', 'false');
-    launcher.focus();
   }
 
   launcher.addEventListener('click', openChat);
 
-  if (closeButton) {
-    closeButton.addEventListener('click', closeChat);
-  }
+  closeButton?.addEventListener('click', closeChat);
 
-  /* =====================================
-     SCROLL TO LATEST MESSAGE
-  ===================================== */
-
-  function scrollToBottom() {
-    messages.scrollTop = messages.scrollHeight;
-  }
-
-  /* =====================================
-     DISPLAY SAFE TEXT MESSAGES
-  ===================================== */
-
+  // ADD MESSAGE
   function addMessage(text, type = 'bot') {
-    if (!text) return;
-
     const bubble = document.createElement('div');
     bubble.className = `message ${type}-message`;
 
@@ -69,277 +45,225 @@ if (messages && form && input && launcher && chatMain) {
     bubble.appendChild(paragraph);
     messages.appendChild(bubble);
 
-    scrollToBottom();
+    messages.scrollTop = messages.scrollHeight;
   }
 
-  /* =====================================
-     TYPING INDICATOR
-  ===================================== */
+  // MOVIE DATABASE
+  const movieCollections = {
+    'sci-fi': [
+      'Interstellar',
+      'Arrival',
+      'The Martian',
+      'Dune',
+      'Edge of Tomorrow'
+    ],
 
-  function showTyping() {
-    removeTyping();
+    'romance': [
+      'About Time',
+      'The Proposal',
+      'Crazy Rich Asians',
+      '10 Things I Hate About You',
+      'Notting Hill'
+    ],
 
-    const indicator = document.createElement('div');
-    indicator.className = 'typing-indicator';
-    indicator.id = 'typingIndicator';
-    indicator.setAttribute('aria-label', 'Flick Fusion is typing');
+    'romantic comedy': [
+      'About Time',
+      'The Proposal',
+      'Crazy Rich Asians',
+      '10 Things I Hate About You',
+      'Notting Hill'
+    ],
 
-    indicator.innerHTML = `
-      <span></span>
-      <span></span>
-      <span></span>
-    `;
+    'thriller': [
+      'Prisoners',
+      'Gone Girl',
+      'Shutter Island',
+      'Knives Out',
+      'Zodiac'
+    ],
 
-    messages.appendChild(indicator);
-    scrollToBottom();
-  }
+    'horror': [
+      'The Conjuring',
+      'A Quiet Place',
+      'Get Out',
+      'The Others',
+      'Hereditary'
+    ],
 
-  function removeTyping() {
-    const indicator = document.getElementById('typingIndicator');
+    'action': [
+      'Mad Max: Fury Road',
+      'John Wick',
+      'Top Gun: Maverick',
+      'Mission: Impossible – Fallout',
+      'The Dark Knight'
+    ],
 
-    if (indicator) {
-      indicator.remove();
+    'comedy': [
+      'The Hangover',
+      'Free Guy',
+      'The Intern',
+      'Game Night',
+      'Jumanji: Welcome to the Jungle'
+    ],
+
+    'animation': [
+      'Inside Out',
+      'Coco',
+      'Spider-Man: Into the Spider-Verse',
+      'Up',
+      'Finding Nemo'
+    ],
+
+    'drama': [
+      'The Shawshank Redemption',
+      'Forrest Gump',
+      'The Pursuit of Happyness',
+      'The Green Mile',
+      'Good Will Hunting'
+    ],
+
+    'adventure': [
+      'Jurassic Park',
+      'The Lord of the Rings',
+      'Pirates of the Caribbean',
+      'Avatar',
+      'The Jungle Book'
+    ]
+  };
+
+  // NATURAL CHAT RESPONSES
+  function getResponse(message) {
+    const text = message.toLowerCase().trim();
+
+    if (/^(hi|hello|hey|hii)\b/.test(text)) {
+      return {
+        reply: 'Hey! 👋 Welcome back to Flick Fusion! What would you like to watch today? 🍿'
+      };
     }
+
+    if (
+      text.includes('sci-fi') ||
+      text.includes('sci fi') ||
+      text.includes('science fiction') ||
+      text.includes('space')
+    ) {
+      return {
+        reply: 'Love that choice! 🚀 Here are some exciting Sci-Fi movies you might enjoy:',
+        movies: movieCollections['sci-fi']
+      };
+    }
+
+    if (
+      text.includes('romance') ||
+      text.includes('romantic') ||
+      text.includes('love')
+    ) {
+      return {
+        reply: 'A little romance and laughter! ❤️ Here are some lovely picks:',
+        movies: movieCollections['romance']
+      };
+    }
+
+    if (text.includes('thriller') || text.includes('mystery')) {
+      return {
+        reply: 'Ready for some suspense? 🔍 These movies will keep you guessing:',
+        movies: movieCollections['thriller']
+      };
+    }
+
+    if (text.includes('horror') || text.includes('scary')) {
+      return {
+        reply: 'Looking for a spooky experience? 👻 Here are my horror picks:',
+        movies: movieCollections['horror']
+      };
+    }
+
+    if (text.includes('action') || text.includes('adventure')) {
+      return {
+        reply: 'Get ready for some excitement! ⚡ Check out these action and adventure movies:',
+        movies: movieCollections['action']
+      };
+    }
+
+    if (text.includes('comedy') || text.includes('funny')) {
+      return {
+        reply: 'In the mood for laughs? 😂 Here are some fun movies:',
+        movies: movieCollections['comedy']
+      };
+    }
+
+    if (text.includes('animation') || text.includes('animated')) {
+      return {
+        reply: 'Time for some animated magic! ✨ Here are my picks:',
+        movies: movieCollections['animation']
+      };
+    }
+
+    if (text.includes('drama')) {
+      return {
+        reply: 'Looking for a meaningful story? 🎬 These dramas are worth watching:',
+        movies: movieCollections['drama']
+      };
+    }
+
+    if (text.includes('more')) {
+      return {
+        reply: 'Of course! 😊 Choose another genre and I will find more movie suggestions for you.'
+      };
+    }
+
+    return {
+      reply: 'I would love to help! 🍿 Try choosing Sci-Fi, Romance, Thriller, Horror, Comedy, Action, Animation or Drama.'
+    };
   }
 
-  /* =====================================
-     COMPACT MOVIE RECOMMENDATIONS
-
-     Expected Rasa custom response:
-     {
-       "movies": [
-         {
-           "title": "Movie name",
-           "poster": "https://image-url"
-         }
-       ]
-     }
-  ===================================== */
-
-  function addMovieRecommendations(movies) {
-    if (!Array.isArray(movies) || movies.length === 0) return;
-
+  // DISPLAY MOVIES
+  function showMovies(movieList) {
     const container = document.createElement('div');
     container.className = 'movie-recommendations';
 
-    movies.forEach(movie => {
-      if (!movie || !movie.title) return;
+    movieList.forEach(title => {
+      const item = document.createElement('div');
+      item.className = 'movie-result';
 
-      const movieRow = document.createElement('div');
-      movieRow.className = 'movie-result';
+      const name = document.createElement('span');
+      name.className = 'movie-result-name';
+      name.textContent = title;
 
-      if (movie.poster) {
-        const poster = document.createElement('img');
-
-        poster.className = 'movie-thumbnail';
-        poster.src = movie.poster;
-        poster.alt = `${movie.title} poster`;
-        poster.loading = 'lazy';
-
-        poster.onerror = function() {
-          poster.remove();
-        };
-
-        movieRow.appendChild(poster);
-      }
-
-      const title = document.createElement('span');
-      title.className = 'movie-result-name';
-      title.textContent = movie.title;
-
-      movieRow.appendChild(title);
-      container.appendChild(movieRow);
+      item.appendChild(name);
+      container.appendChild(item);
     });
 
-    if (container.children.length > 0) {
-      messages.appendChild(container);
-      scrollToBottom();
-    }
+    messages.appendChild(container);
+    messages.scrollTop = messages.scrollHeight;
   }
 
-  /* =====================================
-     PROCESS RASA RESPONSES
-  ===================================== */
+  // SEND MESSAGE
+  function sendMessage(text) {
+    const userText = text.trim();
 
-  function displayRasaReplies(replies) {
-    if (!Array.isArray(replies) || replies.length === 0) {
+    if (!userText) return;
+
+    addMessage(userText, 'user');
+
+    document.getElementById('quickReplies')?.remove();
+
+    const response = getResponse(userText);
+
+    addMessage(response.reply, 'bot');
+
+    if (response.movies) {
+      showMovies(response.movies);
+
       addMessage(
-        "I couldn't find a response just now. Could you try asking me another way?",
-        'bot'
-      );
-      return;
-    }
-
-    let displayedSomething = false;
-
-    replies.forEach(item => {
-      if (!item) return;
-
-      // Display normal conversational response.
-      if (item.text) {
-        addMessage(item.text, 'bot');
-        displayedSomething = true;
-      }
-
-      // Support movie data returned through Rasa custom payload.
-      const custom = item.custom || item;
-
-      const movies =
-        custom.movies ||
-        custom.recommendations ||
-        custom.movie_recommendations;
-
-      if (Array.isArray(movies)) {
-        addMovieRecommendations(movies);
-        displayedSomething = true;
-      }
-    });
-
-    if (!displayedSomething) {
-      addMessage(
-        "I'm here! Tell me what kind of movie you're looking for.",
+        'Would you like to explore another genre? 😊',
         'bot'
       );
     }
   }
 
-  /* =====================================
-     QUICK REPLIES
-  ===================================== */
-
-  function removeQuickReplies() {
-    const replies = document.getElementById('quickReplies');
-
-    if (replies) {
-      replies.remove();
-    }
-  }
-
-  /* =====================================
-     CONVERSATIONAL FALLBACK
-     Used only when Rasa is not connected.
-  ===================================== */
-
-  function fallbackResponse(message) {
-    const q = message.toLowerCase().trim();
-
-    if (/^(hi|hello|hey|hii|good morning|good evening)$/.test(q)) {
-      return "Hey! 👋 Welcome back to Flick Fusion. What are you in the mood to watch today?";
-    }
-
-    if (
-      q.includes('sci-fi') ||
-      q.includes('science fiction') ||
-      q.includes('space')
-    ) {
-      return "Sci-Fi! 🚀 Great choice. Are you in the mood for space adventures, futuristic worlds, or mind-bending stories?";
-    }
-
-    if (
-      q.includes('romance') ||
-      q.includes('romantic') ||
-      q.includes('comedy')
-    ) {
-      return "Romance and laughs! ❤️ Sounds like a fun movie night. Would you prefer a sweet love story, a hilarious rom-com, or something emotional?";
-    }
-
-    if (q.includes('thriller') || q.includes('mystery')) {
-      return "A thriller! 🔍 Do you prefer a suspenseful mystery, a psychological thriller, or a crime investigation?";
-    }
-
-    if (q.includes('horror') || q.includes('scary')) {
-      return "Ready for some scares? 👻 Would you prefer supernatural horror, psychological horror, or a proper jump-scare movie?";
-    }
-
-    if (q.includes('action') || q.includes('adventure')) {
-      return "Action and adventure! ⚡ Are you looking for intense action, superhero adventures, or exciting missions?";
-    }
-
-    if (
-      q.includes('dark') ||
-      q.includes('lighthearted') ||
-      q.includes('emotional') ||
-      q.includes('funny')
-    ) {
-      return `Got it! A ${q} kind of movie night. Which genre should I explore for you?`;
-    }
-
-    return "Sounds interesting! Tell me a genre, movie mood, or the kind of story you enjoy. I'll help you find something to watch. 🍿";
-  }
-
-  /* =====================================
-     SEND MESSAGE TO RASA
-  ===================================== */
-
-  let isSending = false;
-
-  async function sendMessage(text) {
-    const userMessage = text.trim();
-
-    if (!userMessage || isSending) return;
-
-    isSending = true;
-    input.disabled = true;
-
-    addMessage(userMessage, 'user');
-    removeQuickReplies();
-
-    if (!RASA_SERVER_URL) {
-      addMessage(
-        "I'm ready to help! My live movie recommendation service isn't connected yet. Once my movie server is connected, I'll be able to find updated movie picks for you. 🍿",
-        'bot'
-      );
-
-      isSending = false;
-      input.disabled = false;
-      input.focus();
-      return;
-    }
-
-    showTyping();
-
-    try {
-      const response = await fetch(RASA_SERVER_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          sender: sender,
-          message: userMessage
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const replies = await response.json();
-
-      removeTyping();
-      displayRasaReplies(replies);
-
-    } catch (error) {
-      console.error('Chatbot connection error:', error);
-
-      removeTyping();
-
-      addMessage(
-        "I'm having trouble reaching my movie assistant right now. Please try again in a moment.",
-        'bot'
-      );
-    } finally {
-      isSending = false;
-      input.disabled = false;
-      input.focus();
-    }
-  }
-
-  /* =====================================
-     FORM SUBMISSION
-  ===================================== */
-
-  form.addEventListener('submit', function(event) {
+  // FORM SUBMISSION
+  form.addEventListener('submit', event => {
     event.preventDefault();
 
     const text = input.value.trim();
@@ -350,66 +274,35 @@ if (messages && form && input && launcher && chatMain) {
     sendMessage(text);
   });
 
-  /* =====================================
-     QUICK REPLY CLICK HANDLING
-  ===================================== */
-
-  messages.addEventListener('click', function(event) {
+  // QUICK REPLIES
+  messages.addEventListener('click', event => {
     const button = event.target.closest('.quick-reply');
 
-    if (button && button.dataset.message) {
+    if (button?.dataset.message) {
       sendMessage(button.dataset.message);
     }
   });
 
-  /* =====================================
-     RESTART CONVERSATION
-  ===================================== */
+  // RESTART CHAT
+  function resetChat() {
+    messages.innerHTML = `
+      <div class="message bot-message">
+        <p>
+          Hey! 👋 Welcome to Flick Fusion.
+          What are you in the mood for today?
+          I'll help you find a movie you'll love! 🍿
+        </p>
+      </div>
 
-  if (restartButton) {
-    restartButton.addEventListener('click', function() {
-      messages.innerHTML = `
-        <div class="message bot-message">
-          <p>
-            Hey! 👋 Welcome to Flick Fusion.
-
-            <br><br>
-
-            What are you in the mood for today?
-            I'll help you find a movie you'll love! 🍿
-          </p>
-        </div>
-
-        <div class="quick-replies" id="quickReplies">
-
-          <button class="quick-reply" type="button" data-message="Sci-Fi">
-            🚀 Sci-Fi
-          </button>
-
-          <button class="quick-reply" type="button" data-message="Romantic Comedy">
-            ❤️ Romantic Comedy
-          </button>
-
-          <button class="quick-reply" type="button" data-message="Thriller">
-            🔍 Thriller
-          </button>
-
-          <button class="quick-reply" type="button" data-message="Horror">
-            👻 Horror
-          </button>
-
-          <button class="quick-reply" type="button" data-message="Action Adventure">
-            ⚡ Action & Adventure
-          </button>
-
-        </div>
-      `;
-
-      input.value = '';
-      input.disabled = false;
-      scrollToBottom();
-      input.focus();
-    });
+      <div class="quick-replies" id="quickReplies">
+        <button class="quick-reply" data-message="Sci-Fi">🚀 Sci-Fi</button>
+        <button class="quick-reply" data-message="Romance">❤️ Romance</button>
+        <button class="quick-reply" data-message="Thriller">🔍 Thriller</button>
+        <button class="quick-reply" data-message="Horror">👻 Horror</button>
+        <button class="quick-reply" data-message="Action">⚡ Action</button>
+      </div>
+    `;
   }
 
+  restartButton?.addEventListener('click', resetChat);
 }
