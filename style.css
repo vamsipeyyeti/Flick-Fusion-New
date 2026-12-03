@@ -1,4 +1,8 @@
 
+/* =========================================
+   FLICK FUSION - MAIN STYLESHEET
+========================================= */
+
 * {
   box-sizing: border-box;
 }
@@ -35,7 +39,9 @@ a {
   margin: auto;
 }
 
-/* Header and Navigation */
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
 
 .site-header {
   height: 94px;
@@ -108,13 +114,17 @@ a {
   cursor: pointer;
 }
 
-/* General Sections */
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
 
 .section {
   position: relative;
 }
 
-/* Hero Section */
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero {
   min-height: 690px;
@@ -198,7 +208,9 @@ a {
   color: #222;
 }
 
-/* Social Icons */
+/* =========================================
+   SOCIAL ICONS
+========================================= */
 
 .social-icons {
   display: flex;
@@ -218,7 +230,9 @@ a {
   background: #fff;
 }
 
-/* Hero Avatar */
+/* =========================================
+   HERO AVATAR
+========================================= */
 
 .hero-visual {
   display: grid;
@@ -245,7 +259,9 @@ a {
   display: block;
 }
 
-/* Scroll Down */
+/* =========================================
+   SCROLL DOWN
+========================================= */
 
 .scroll-down {
   position: absolute;
@@ -263,7 +279,9 @@ a {
   font-size: 22px;
 }
 
-/* Content Sections */
+/* =========================================
+   CONTENT SECTIONS
+========================================= */
 
 .content-section {
   padding: 85px 28px;
@@ -286,7 +304,9 @@ a {
   font-size: 14px;
 }
 
-/* About Section */
+/* =========================================
+   ABOUT SECTION
+========================================= */
 
 .about-grid {
   display: grid;
@@ -353,7 +373,9 @@ a {
   font-weight: 500;
 }
 
-/* Projects Section */
+/* =========================================
+   PROJECTS SECTION
+========================================= */
 
 .project-grid,
 .team-grid {
@@ -384,7 +406,9 @@ a {
   margin: 0;
 }
 
-/* Team Section */
+/* =========================================
+   TEAM SECTION
+========================================= */
 
 .team-card {
   text-align: center;
@@ -409,7 +433,9 @@ a {
   margin: 0 0 4px;
 }
 
-/* Contact Section */
+/* =========================================
+   CONTACT SECTION
+========================================= */
 
 .contact-grid {
   display: grid;
@@ -473,7 +499,9 @@ a {
   margin: 0;
 }
 
-/* Footer */
+/* =========================================
+   FOOTER
+========================================= */
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -499,7 +527,9 @@ a {
   color: var(--muted);
 }
 
-/* Tablet and Mobile */
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
 
 @media (max-width: 900px) {
 
@@ -627,9 +657,8 @@ a {
   }
 }
 
-
 /* =========================================
-   FLICK FUSION - EXPLORE MOVIES BY GENRE
+   EXPLORE MOVIES BY GENRE
 ========================================= */
 
 #genres {
@@ -768,7 +797,10 @@ a {
   font-weight: 700;
 }
 
+/* Genre responsive design */
+
 @media (max-width: 768px) {
+
   #genres {
     padding: 65px 5%;
   }
@@ -791,6 +823,7 @@ a {
 }
 
 @media (max-width: 380px) {
+
   .genre-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -801,15 +834,63 @@ a {
   }
 }
 
-/* =====================================
-   FLICK FUSION - PARTICLE TRAIL CURSOR
-===================================== */
+/* =========================================
+   FLICK FUSION - CUBERTO STYLE CURSOR
+========================================= */
 
-#cursor-particles {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* Cursor base */
+
+.mf-cursor {
+  --mf-cursor-z-index: 99999;
+  --mf-cursor-width: 10px;
+  --mf-cursor-height: 10px;
+  --mf-cursor-bg: #7054e8;
+  --mf-cursor-border-radius: 50%;
+  --mf-cursor-border-width: 0;
+  --mf-cursor-border-color: transparent;
+
   pointer-events: none;
-  z-index: 99999;
+}
+
+/* Smooth purple cursor follower */
+
+.mf-cursor:before {
+  box-shadow: 0 0 18px rgba(112, 84, 232, 0.3);
+
+  transition:
+    transform 0.35s ease,
+    opacity 0.3s ease,
+    background 0.3s ease;
+}
+
+/* Interactive hover effect */
+
+.mf-cursor.-pointer:before {
+  transform: scale(2.2);
+  background: rgba(112, 84, 232, 0.15);
+  border: 1px solid #7054e8;
+}
+
+/* Hide cursor when leaving window */
+
+.mf-cursor.-hidden {
+  opacity: 0;
+}
+
+/* Normal text cursor */
+
+input,
+textarea,
+select {
+  cursor: text;
+}
+
+/* Disable custom cursor on touch devices */
+
+@media (hover: none), (pointer: coarse) {
+
+  .mf-cursor {
+    display: none !important;
+  }
+
 }
