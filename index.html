@@ -5,53 +5,90 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Flick Fusion - a movie recommendation chatbot project built with web technologies and Rasa.">
+  <meta name="theme-color" content="#ffffff">
+
   <title>Flick Fusion</title>
 
   <link rel="shortcut icon" href="./bot-avatar.svg" type="image/svg+xml">
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Unicons -->
   <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+  <!-- Cuberto Mouse Follower CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/mouse-follower@1/dist/mouse-follower.min.css">
+
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
+
   <div class="container">
 
+    <!-- HEADER -->
     <header class="site-header" id="header">
+
       <a class="brand" href="#home">Flick Fusion</a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false">
+        ☰
+      </button>
 
       <nav class="nav-menu" id="navMenu">
+
         <a class="nav-link active" href="#home">Home</a>
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#projects">Projects</a>
         <a class="nav-link" href="#Team">Team</a>
         <a class="nav-link" href="#contact">Contact</a>
-        <a class="nav-cta" href="./services.html">Fusion's GPT <i class="uil uil-setting"></i></a>
+
+        <a class="nav-cta" href="./services.html">
+          Fusion's GPT
+          <i class="uil uil-setting"></i>
+        </a>
+
       </nav>
+
     </header>
 
     <main>
 
-      <!-- Home Section -->
+      <!-- HOME SECTION -->
       <section class="hero section" id="home">
 
         <div class="hero-copy">
+
           <span class="project-tag">Flick Fusion</span>
 
-          <h1>We are <span>Developers</span></h1>
+          <h1>
+            We are <span>Developers</span>
+          </h1>
 
           <div class="hero-actions">
-            <a class="button button-primary" href="#contact">Hire Us</a>
-            <a class="button button-light" href="./services.html">Fusion's ChatGPT <i class="uil uil-setting"></i></a>
+
+            <a class="button button-primary" href="#contact">
+              Hire Us
+            </a>
+
+            <a class="button button-light" href="./services.html">
+              Fusion's ChatGPT
+              <i class="uil uil-setting"></i>
+            </a>
+
           </div>
 
           <div class="social-icons" aria-label="Social links">
+
             <a class="social-icon" href="https://www.instagram.com/" aria-label="Instagram">
               <i class="uil uil-instagram"></i>
             </a>
@@ -67,201 +104,301 @@
             <a class="social-icon" href="https://github.com/" aria-label="GitHub">
               <i class="uil uil-github-alt"></i>
             </a>
+
           </div>
+
         </div>
 
         <div class="hero-visual">
+
           <div class="avatar-ring">
+
             <img
               src="./anime-avatar-reference.png"
               alt="Anime-style project avatar"
               onerror="this.src='./bot-avatar.svg'">
+
           </div>
+
         </div>
 
         <a class="scroll-down" href="#about">
+
           <i class="uil uil-mouse-alt"></i>
           <span>Scroll Down</span>
+
         </a>
 
       </section>
 
-      <!-- About Section -->
+
+      <!-- ABOUT SECTION -->
       <section class="section content-section" id="about">
 
         <div class="section-heading">
+
           <h2>About Us</h2>
           <p>What powers Flick Fusion</p>
+
         </div>
 
         <div class="about-grid">
 
           <article class="about-intro">
+
             <h3>My introduction</h3>
+
             <p>
-              Our team brings expertise in HTML, CSS and JavaScript, along with frameworks such as Bootstrap. For this project, we implemented core web technologies alongside a Python-based Rasa chatbot for conversational AI. Rasa's NLU and dialogue management help the bot understand user preferences and guide movie recommendations.
+              Our team brings expertise in HTML, CSS and JavaScript,
+              along with frameworks such as Bootstrap. For this project,
+              we implemented core web technologies alongside a
+              Python-based Rasa chatbot for conversational AI.
+              Rasa's NLU and dialogue management help the bot
+              understand user preferences and guide movie recommendations.
             </p>
+
           </article>
 
           <div class="skills-column">
 
             <article class="skill-card">
+
               <h3>Client Side</h3>
+
               <div class="skill-tags">
                 <span>HTML</span>
                 <span>CSS</span>
                 <span>Bootstrap</span>
                 <span>JavaScript</span>
               </div>
+
             </article>
 
             <article class="skill-card">
+
               <h3>Server Side</h3>
+
               <div class="skill-tags">
                 <span>Python</span>
                 <span>Rasa Framework</span>
               </div>
+
             </article>
 
             <article class="skill-card">
+
               <h3>Database</h3>
+
               <div class="skill-tags">
                 <span>MySQL</span>
                 <span>Rasa Domain Data</span>
               </div>
+
             </article>
 
           </div>
+
         </div>
+
       </section>
 
-      <!-- Projects Section -->
+
+      <!-- PROJECTS SECTION -->
       <section class="section content-section" id="projects">
 
         <div class="section-heading">
+
           <h2>Projects</h2>
           <p>Our development experience</p>
+
         </div>
 
         <div class="project-grid">
 
           <article class="project-card">
+
             <i class="uil uil-briefcase-alt"></i>
+
             <h3>Completed</h3>
             <p>3 Finished Projects</p>
+
           </article>
 
           <article class="project-card">
+
             <i class="uil uil-users-alt"></i>
+
             <h3>Clients</h3>
             <p>Happy Clients</p>
+
           </article>
 
           <article class="project-card">
+
             <i class="uil uil-award"></i>
+
             <h3>Experience</h3>
             <p>3 Months Internship</p>
+
           </article>
 
         </div>
+
       </section>
 
-      <!-- Team Section -->
+
+      <!-- TEAM SECTION -->
       <section class="section content-section" id="Team">
 
         <div class="section-heading">
+
           <h2>Team</h2>
           <p>Meet the project team</p>
+
         </div>
 
         <div class="team-grid">
 
           <article class="team-card">
+
             <div class="team-avatar">RS</div>
+
             <h3>R. Siva Sai</h3>
             <p>Frontend Developer</p>
+
           </article>
 
           <article class="team-card">
+
             <div class="team-avatar">PV</div>
+
             <h3>P. Vamsi Krishna</h3>
             <p>Frontend Developer | Backend Support</p>
+
           </article>
 
           <article class="team-card">
+
             <div class="team-avatar">JS</div>
+
             <h3>J. Siva Shankar</h3>
             <p>Server Developer &amp; Documentation</p>
+
           </article>
 
         </div>
+
       </section>
 
-      <!-- Contact Section -->
+
+      <!-- CONTACT SECTION -->
       <section class="section content-section" id="contact">
 
         <div class="section-heading">
+
           <h2>Get in touch</h2>
           <p>Do you have a project in your mind? Contact us here.</p>
+
         </div>
 
         <div class="contact-grid">
 
           <article class="contact-info">
-            <h3>Find Us <i class="uil uil-corner-right-down"></i></h3>
+
+            <h3>
+              Find Us
+              <i class="uil uil-corner-right-down"></i>
+            </h3>
 
             <p>
               <i class="uil uil-envelope"></i>
               Email:
-              <a href="mailto:peyyetivamsikrishna@gmail.com">peyyetivamsikrishna@gmail.com</a>
+              <a href="mailto:peyyetivamsikrishna@gmail.com">
+                peyyetivamsikrishna@gmail.com
+              </a>
             </p>
 
             <p>
               <i class="uil uil-phone"></i>
               +91 79951 90154
             </p>
+
           </article>
 
           <form class="contact-form" id="contactForm">
 
             <div class="form-row">
-              <input type="text" placeholder="Name" aria-label="Name" required>
-              <input type="email" placeholder="Email" aria-label="Email" required>
+
+              <input
+                type="text"
+                placeholder="Name"
+                aria-label="Name"
+                required>
+
+              <input
+                type="email"
+                placeholder="Email"
+                aria-label="Email"
+                required>
+
             </div>
 
-            <textarea placeholder="Message" aria-label="Message" rows="5" required></textarea>
+            <textarea
+              placeholder="Message"
+              aria-label="Message"
+              rows="5"
+              required></textarea>
 
             <button class="button button-primary" type="submit">
-              Send <i class="uil uil-message"></i>
+
+              Send
+              <i class="uil uil-message"></i>
+
             </button>
 
             <p class="form-note" id="formNote" aria-live="polite"></p>
 
           </form>
+
         </div>
+
       </section>
 
     </main>
 
-    <!-- Footer -->
+
+    <!-- FOOTER -->
     <footer class="site-footer">
 
       <a class="brand" href="#home">Flick Fusion</a>
 
       <div class="footer-links">
+
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#Team">Team</a>
         <a href="#contact">Contact</a>
+
       </div>
 
-      <p>Flick Fusion · Movie Recommendation Chatbot Project</p>
+      <p>
+        Flick Fusion · Movie Recommendation Chatbot Project
+      </p>
 
     </footer>
 
   </div>
 
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Cuberto Mouse Follower -->
+  <script src="https://unpkg.com/mouse-follower@1/dist/mouse-follower.min.js"></script>
+
+  <!-- Main Website Script -->
   <script src="./script.js"></script>
+
 </body>
 </html>
